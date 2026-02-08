@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine 💖</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffd6e7, #ffb3c6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        color: #b3005e;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .yes {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .no {
+        background: #fff;
+        color: #ff4d6d;
+        position: fixed;
+        z-index: 1000;
+    }
+
+    /* Success page */
+    .success {
+        display: none;
+        text-align: center;
+        animation: pop 0.5s ease;
+    }
+
+    .success h1 {
+        font-size: 2.2rem;
+    }
+
+    .heart {
+        font-size: 3rem;
+        animation: float 1.5s infinite ease-in-out;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0); }
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.7); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>MOMO Jaanpakhi will you have sexchat with me? ❤️</h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="showSuccess()">Yes 💖</button>
+        <button class="no" id="noBtn">No 💔</button>
+    </div>
+</div>
+
+<div class="success" id="success">
+    <h1>Yay! You just made me the happiest person 💕</h1>
+    <div class="heart">💖</div>
+    <p>Happy Valentine’s Day ❤️</p>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    function moveNoButton() {
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        const maxX = window.innerWidth - btnWidth - 10;
+        const maxY = window.innerHeight - btnHeight - 10;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // Desktop hover
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+    // Mobile tap
+    noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    // Click safety
+    noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    function showSuccess() {
+        document.getElementById("main").style.display = "none";
+        document.getElementById("success").style.display = "block";
+    }
+
+    // Initial random position
+    moveNoButton();
+</script>
+
+</body>
+</html>
